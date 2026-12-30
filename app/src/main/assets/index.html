@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Esquemario</title>
+<style>
+:root{--bg:#161a36;--panel:#232854;--line:#3a4178;--ink:#eef0ff;--mute:#abb1da;--hi:#ffc857;--on:#161a36}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 sans-serif;padding:0 16px 100px}
+h1,h2,h3{font-family:serif;line-height:1.25}
+h1{font-size:27px}h2{font-size:21px}h3{font-size:18px}
+header{display:flex;align-items:center;gap:8px;margin:0 -16px;padding:14px 16px 10px;position:sticky;top:0;background:var(--bg);z-index:2}
+header h1{flex:1}
+button,input,textarea{font:inherit;color:inherit;border:0;background:none}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.ib{width:44px;height:44px;display:grid;place-items:center;border-radius:12px;background:var(--panel)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:12px;background:var(--panel);font-weight:600}
+.hi{background:var(--hi);color:var(--on)}
+.wide{width:100%;margin-top:12px}
+input:not([type=file]),textarea{width:100%;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:220px}
+.f{display:block;margin:18px 0 8px;color:var(--mute);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.chips{margin:8px 0}
+.chip{padding:7px 14px;border-radius:99px;border:1px solid var(--line);font-size:14px}
+.chip.on{background:var(--hi);color:var(--on);border-color:var(--hi)}
+.tag{padding:2px 10px;border-radius:6px;font-size:13px;background:hsl(var(--h) 52% 32%);color:#fff}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.card{border-radius:20px;overflow:hidden;color:var(--on)}
+.cover{display:flex;width:100%;aspect-ratio:16/9;object-fit:cover}
+.noimg{align-items:center;justify-content:center;gap:8px;background:rgba(22,26,54,.1)}
+.card h3{padding:12px 14px 8px;overflow-wrap:anywhere}
+.card .row{padding:0 14px 14px;gap:4px}
+.pick{display:block;border-radius:16px;overflow:hidden;background:var(--panel)}
+.sw{width:40px;height:40px;border-radius:50%;border:3px solid transparent}
+.sw.on{border-color:var(--ink);box-shadow:inset 0 0 0 3px var(--bg)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--panel);border-top:1px solid var(--line)}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;padding:8px;font-size:12px;color:var(--mute)}
+nav button.on{color:var(--hi)}
+.fab{position:fixed;right:20px;bottom:88px;width:60px;height:60px;border-radius:20px;display:grid;place-items:center;box-shadow:0 8px 20px #0008}
+.empty{text-align:center;color:var(--mute);padding:40px 16px}
+details{background:var(--panel);border-radius:14px;margin:10px 0;padding:0 14px}
+details details{background:var(--bg);margin:0 0 8px}
+summary{padding:13px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary small{display:block;font-weight:400;color:var(--mute)}
+details p{margin-bottom:12px}
+.num{display:inline-block;min-width:30px;margin-right:10px;border-radius:6px;background:hsl(var(--h) 52% 40%);color:#fff;font-style:normal;font-size:13px;text-align:center}
+.sheet{position:fixed;inset:0;background:var(--bg);overflow:auto;padding:0 16px 32px;z-index:5}
+.tabs{display:flex;gap:2px;background:var(--panel);padding:4px;border-radius:14px;margin:16px 0}
+.tabs button{flex:1;padding:9px 0;border-radius:10px;font-size:13px}
+.tabs .on{background:var(--hi);color:var(--on);font-weight:700}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+.flash{perspective:1000px;height:290px;margin-bottom:16px}
+.in{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;display:flex;flex-direction:column;overflow:auto;padding:24px;border-radius:20px;text-align:center;font:22px/1.4 serif;backface-visibility:hidden;background:var(--ink);color:var(--on);overflow-wrap:anywhere}
+.face span{margin:auto}
+.back{transform:rotateY(180deg);background:var(--hi)}
+.opt{display:block;width:100%;text-align:left;padding:14px;margin-top:10px;border-radius:14px;background:var(--panel);overflow-wrap:anywhere}
+.good{background:#23805a}.bad{background:#b33f52}
+.li{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li span{flex:1;overflow-wrap:anywhere}
+.box{width:26px;height:26px;border:2px solid var(--mute);border-radius:8px;display:grid;place-items:center;flex:none}
+.box.on{background:var(--hi);border-color:var(--hi);color:var(--on)}
+section{margin-bottom:28px}section h3{margin:16px 0 4px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;padding:12px;border-radius:12px;background:var(--ink);color:var(--on);text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+#toast.on{opacity:1}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" role="status"></div>
+<script>
+// Puente nativo; el respaldo permite probar la app en un navegador de PC
+const N = window.Android || {
+  load: () => localStorage.getItem('esq') || '',
+  save: s => { localStorage.setItem('esq', s); return true; },
+  copy: s => navigator.clipboard.writeText(s),
+  paste: () => '',
+  catalog: () => { const x = new XMLHttpRequest(); x.open('GET', 'catalogo.txt', false); x.send(); return x.responseText; }
+};
+
+// Iconos vectoriales propios (rejilla 24x24)
+const I = {
+  cards: '<rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/>',
+  lib: '<path d="M4 4v16M9 4v16M14 5l5 15"/>',
+  list: '<path d="M3 6l2 2 3-3M3 17l2 2 3-3M12 6h9M12 12h9M12 18h9"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  edit: '<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>',
+  trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+  copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 4H4v12"/>',
+  paste: '<path d="M9 5H6v16h12V5h-3M12 11v6M9 14l3 3 3-3"/><rect x="9" y="3" width="6" height="4" rx="1"/>',
+  img: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 16l5-5 5 5 3-3 5 4"/><circle cx="15.5" cy="9.5" r="1"/>',
+  ok: '<path d="M5 12l5 5 9-10"/>'
+};
+const ico = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const COLORS = ['#ffe08a','#ffb5a7','#c4ec9a','#a8e6e2','#b6cdff','#d9c0ff','#ffc4e1','#ffffff'];
+
+// ---------- Catálogo ----------
+const FAM = [], SCH = {};
+const ACCENTS = {cronologicos:'cronológicos', geograficos:'geográficos', estadisticos:'estadísticos', logicos:'lógicos', matematicos:'matemáticos'};
+const niceName = n => {
+  const t = n.toLowerCase().replace(/^esquemas de |^\d\d_|\.txt$/g, '').replace(/_/g, ' ').replace(/[a-z]+/g, w => ACCENTS[w] || w);
+  return t[0].toUpperCase() + t.slice(1);
+};
+function parseCatalog(txt) {
+  let f = null, s = null, m;
+  for (const raw of txt.split('\n')) {
+    const l = raw.trim();
+    if ((m = l.match(/^FAMILIA (\d\d)\. (.+)$/))) { f = {n: m[1], name: niceName(m[2]), use: '', items: []}; FAM.push(f); s = null; }
+    else if (!f) continue;
+    else if ((m = l.match(/^Finalidad de la familia:\s*(.+)$/))) f.use = m[1];
+    else if ((m = l.match(/^(\d\d\.\d{3}) — (.+)$/))) { s = {id: m[1], name: m[2], q: [], fam: f}; f.items.push(s); SCH[s.id] = s; }
+    else if (s && (m = l.match(/^(¿[^?]+\?)\s*(.*)$/))) s.q.push([m[1], m[2].replace(/\.\.$/, '.')]);
+  }
+}
+const hue = n => (n * 47) % 360;
+const purpose = s => s.q[1] ? s.q[1][1] : '';
+
+// ---------- Datos ----------
+let db = {cards: []}, view = {v: 'home'}, stack = [], draft = null, orig = '', canSave = true, timer;
+const card = id => db.cards.find(c => c.id === id);
+const cats = () => [...new Set(db.cards.map(c => c.cat))].sort((a, b) => a.localeCompare(b));
+const save = () => { if (canSave && !N.save(JSON.stringify(db))) toast('No se pudo guardar'); };
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.className = 'on';
+  clearTimeout(timer); timer = setTimeout(() => t.className = '', 1800);
+}
+
+// ---------- Estudio ----------
+function lines(text) {
+  let a = text.split('\n').map(x => x.replace(/^\s*(?:[-*•▪●┗└├│─]+|\d+[.)])\s+/, '').trim()).filter(Boolean);
+  if (a.length === 1) a = a[0].split(/(?<=[.!?;])\s+/);
+  return a;
+}
+// «término: definición» (también → -> = —). Sin separador: oculta la palabra más larga
+function pairs(text) {
+  return lines(text).map(l => {
+    const m = l.match(/^(.{1,90}?)(?:\s*(?:→|->|=>|::)\s*|\s*:\s+|\s+[-–—=]\s+)(.+)$/);
+    if (m) return {q: m[1], a: m[2]};
+    const w = (l.match(/[\p{L}\p{N}]{4,}/gu) || []).sort((a, b) => b.length - a.length)[0];
+    return w && l.length > w.length + 3 ? {q: l.replace(w, '_____'), a: w} : null;
+  }).filter(Boolean);
+}
+function newQuiz(p) {
+  const all = [...new Set(p.map(x => x.a))];
+  return {i: 0, ok: 0, pick: null, qs: shuffle(p).map(x => ({q: x.q, a: x.a, o: shuffle([x.a, ...shuffle(all.filter(y => y !== x.a)).slice(0, 3)])}))};
+}
+const picked = cs => {
+  const on = cs.flatMap(c => lines(c.text).filter(l => c.done.includes(l)));
+  return on.length ? on : cs.flatMap(c => lines(c.text));
+};
+function copy(list, msg) { N.copy(list.join('\n')); toast(msg); }
+
+// ---------- Vistas ----------
+const tags = ids => ids.map(id => SCH[id] ? `<span class="tag" style="--h:${hue(SCH[id].fam.n)}">${esc(SCH[id].name)}</span>` : '').join('');
+const badge = f => `<i class="num" style="--h:${hue(f.n)}">${f.n}</i>`;
+const head = (title, left = '', right = '') => `<header>${left}<h1>${title}</h1>${right}</header>`;
+const iconBtn = (a, i, label) => `<button class="ib" data-a="${a}" aria-label="${label}">${ico(i)}</button>`;
+const cover = src => src ? `<img class="cover" src="${src}" alt="">` : `<div class="cover noimg">${ico('img')}</div>`;
+const nav = () => `<nav>${[['home','cards','Tarjetas'],['lib','lib','Biblioteca'],['check','list','Checklist']].map(([v, i, t]) =>
+  `<button data-a="tab" data-v="${v}" class="${view.v === v ? 'on' : ''}">${ico(i)}${t}</button>`).join('')}</nav>`;
+
+function vHome() {
+  const cur = cats().includes(view.cat) ? view.cat : '';
+  const list = db.cards.filter(c => !cur || c.cat === cur);
+  return head('Mis tarjetas')
+    + (db.cards.length ? `<div class="row chips">${['', ...cats()].map(c => `<button class="chip ${c === cur ? 'on' : ''}" data-a="cat" data-v="${esc(c)}">${esc(c || 'Todas')}</button>`).join('')}</div>` : '')
+    + (list.length ? `<div class="grid">${list.map(c => `<article class="card" style="background:${c.color}" data-a="open" data-v="${c.id}" role="button" tabindex="0">${cover(c.img)}<h3>${esc(c.title)}</h3><div class="row">${tags(c.tags)}</div></article>`).join('')}</div>`
+      : '<p class="empty">Todavía no hay tarjetas. Toca + y pega tu primer texto.</p>')
+    + `<button class="fab hi" data-a="new" aria-label="Nueva tarjeta">${ico('plus')}</button>` + nav();
+}
+
+function vEdit() {
+  const d = draft;
+  return head(d.id ? 'Editar tarjeta' : 'Nueva tarjeta', iconBtn('back', 'back', 'Volver'))
+    + `<label class="f" for="t">Título</label><input id="t" data-f="title" value="${esc(d.title)}">`
+    + `<label class="f" for="c">Categoría</label><input id="c" data-f="cat" value="${esc(d.cat)}" placeholder="General">`
+    + `<div class="row chips">${cats().map(c => `<button class="chip" data-a="usecat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`
+    + `<span class="f">Portada horizontal</span><label class="pick">${cover(d.img)}<input type="file" id="file" accept="image/*" hidden></label>`
+    + (d.img ? '<button class="btn wide" data-a="noimg">Quitar portada</button>' : '')
+    + `<span class="f">Color de fondo</span><div class="row">${COLORS.map(c => `<button class="sw ${c === d.color ? 'on' : ''}" style="background:${c}" data-a="color" data-v="${c}" aria-label="Color ${c}"></button>`).join('')}</div>`
+    + `<span class="f">Etiquetas de esquema (${d.tags.length})</span><div class="row">${tags(d.tags)}</div><button class="btn wide" data-a="pick">${ico('plus')}Elegir esquemas</button>`
+    + `<label class="f" for="x">Texto</label><textarea id="x" data-f="text" placeholder="Una idea por línea. «término: definición» crea mejores flashcards.">${esc(d.text)}</textarea>`
+    + `<button class="btn wide" data-a="paste">${ico('paste')}Pegar texto</button>`
+    + '<button class="btn hi wide" data-a="save">Guardar tarjeta</button>';
+}
+
+function openPicker() {
+  $('#sheet').innerHTML = head('Esquemas', '', '<button class="btn hi" data-a="close">Listo</button>')
+    + '<input id="q" type="search" placeholder="Buscar esquema o familia">'
+    + FAM.map(f => `<details class="fam"><summary>${badge(f)}${esc(f.name)}</summary><div class="row chips">${f.items.map(s =>
+      `<button class="chip ${draft.tags.includes(s.id) ? 'on' : ''}" data-a="tag" data-v="${s.id}" data-s="${esc(s.name)}">${esc(s.name)}</button>`).join('')}</div></details>`).join('');
+  $('#sheet').hidden = false;
+}
+const closePicker = () => { $('#sheet').hidden = true; render(true); };
+
+function vLib() {
+  return head('Biblioteca') + `<input id="q" type="search" placeholder="Buscar en ${Object.keys(SCH).length} esquemas">`
+    + FAM.map(f => `<details class="fam"><summary>${badge(f)}${esc(f.name)}<small>${f.items.length} esquemas</small></summary><p><b>Aplicación:</b> ${esc(f.use)}</p><h3>Esquemas</h3>${f.items.map(s =>
+      `<details data-s="${esc(s.name + ' ' + purpose(s))}"><summary>${esc(s.name)}<small>${esc(purpose(s))}</small></summary>${s.q.map(([k, v]) => `<p><b>${esc(k)}</b> ${esc(v)}</p>`).join('')}</details>`).join('')}</details>`).join('')
+    + nav();
+}
+
+function filter(value) {
+  const q = norm(value.trim());
+  const root = $('#sheet').hidden ? $('#app') : $('#sheet');
+  root.querySelectorAll('.fam').forEach(f => {
+    const all = norm(f.querySelector('summary').textContent).includes(q);
+    let found = 0;
+    f.querySelectorAll('[data-s]').forEach(el => { el.hidden = !(all || norm(el.dataset.s).includes(q)); if (!el.hidden) found++; });
+    f.hidden = !found;
+    f.open = !!q && !!found;
+  });
+}
+
+const rows = c => lines(c.text).map((l, i) => {
+  const on = c.done.includes(l);
+  return `<div class="li"><button class="box ${on ? 'on' : ''}" data-a="tick" data-v="${c.id}" data-i="${i}" aria-pressed="${on}" aria-label="Marcar">${on ? ico('ok') : ''}</button><span>${esc(l)}</span><button data-a="copyline" data-v="${c.id}" data-i="${i}" aria-label="Copiar">${ico('copy')}</button></div>`;
+}).join('') || '<p class="empty">Esta tarjeta no tiene texto.</p>';
+
+function vFlash(c) {
+  const p = pairs(c.text);
+  if (!p.length) return '<p class="empty">Añade líneas como «término: definición» para crear flashcards.</p>';
+  const i = (view.i || 0) % p.length;
+  return `<div class="flash" data-a="flip" role="button" tabindex="0"><div class="in"><div class="face"><span>${esc(p[i].q)}</span></div><div class="face back"><span>${esc(p[i].a)}</span></div></div></div>`
+    + `<div class="row between"><button class="btn" data-a="step" data-v="-1">Anterior</button><span>${i + 1} de ${p.length}</span><button class="btn hi" data-a="step" data-v="1">Siguiente</button></div>`;
+}
+
+function vQuiz(c) {
+  const p = pairs(c.text);
+  if (new Set(p.map(x => x.a)).size < 2) return '<p class="empty">El quiz necesita al menos 2 líneas distintas.</p>';
+  const z = view.quiz || (view.quiz = newQuiz(p));
+  if (z.i >= z.qs.length) return `<h2 class="empty">${z.ok} de ${z.qs.length} correctas</h2><button class="btn hi wide" data-a="again">Repetir quiz</button>`;
+  const q = z.qs[z.i], done = z.pick !== null;
+  return `<p class="f">Pregunta ${z.i + 1} de ${z.qs.length}</p><h2>${esc(q.q)}</h2>`
+    + q.o.map((o, i) => `<button class="opt ${!done ? '' : o === q.a ? 'good' : i === z.pick ? 'bad' : ''}" data-a="ans" data-i="${i}">${esc(o)}</button>`).join('')
+    + (done ? `<p class="f">${q.o[z.pick] === q.a ? 'Correcto' : 'Incorrecto'}</p><button class="btn hi wide" data-a="next">Siguiente</button>` : '');
+}
+
+function vCard() {
+  const c = card(view.id), tab = view.tab || 'text';
+  const body = tab === 'text' ? `<p class="text">${esc(c.text)}</p><button class="btn wide" data-a="copytext">${ico('copy')}Copiar texto</button>`
+    : tab === 'flash' ? vFlash(c)
+    : tab === 'quiz' ? vQuiz(c)
+    : rows(c) + `<button class="btn wide" data-a="copycard">${ico('copy')}Copiar checklist</button>`;
+  return head('', iconBtn('back', 'back', 'Volver'), iconBtn('edit', 'edit', 'Editar') + iconBtn('del', 'trash', 'Borrar'))
+    + `<div class="card" style="background:${c.color}">${c.img ? cover(c.img) : ''}<h3>${esc(c.title)}</h3><div class="row">${tags(c.tags)}</div></div>`
+    + `<div class="tabs">${[['text','Texto'],['flash','Flashcards'],['quiz','Quiz'],['list','Checklist']].map(([k, n]) => `<button data-a="sub" data-v="${k}" class="${tab === k ? 'on' : ''}">${n}</button>`).join('')}</div>`
+    + body;
+}
+
+function vCheck() {
+  return head('Checklist') + (cats().map(k => `<section><div class="row between"><h2>${esc(k)}</h2><button class="btn" data-a="copycat" data-v="${esc(k)}">${ico('copy')}Copiar</button></div>${
+    db.cards.filter(c => c.cat === k).map(c => `<h3>${esc(c.title)}</h3><div class="row">${tags(c.tags)}</div>${rows(c)}`).join('')}</section>`).join('')
+    || '<p class="empty">Crea una tarjeta y sus líneas aparecerán aquí, por categoría.</p>') + nav();
+}
+
+// ---------- Navegación ----------
+function render(keep) {
+  const y = scrollY;
+  $('#app').innerHTML = {home: vHome, lib: vLib, check: vCheck, edit: vEdit, card: vCard}[view.v]();
+  scrollTo(0, keep ? y : 0);
+}
+const go = v => { stack.push(view); view = v; render(); };
+function goBack() { // también lo llama el botón atrás de Android
+  if (!$('#sheet').hidden) { closePicker(); return true; }
+  if (view.v === 'edit' && JSON.stringify(draft) !== orig && !confirm('¿Descartar los cambios?')) return true;
+  if (stack.length) view = stack.pop();
+  else if (view.v !== 'home') view = {v: 'home'};
+  else return false;
+  render();
+  return true;
+}
+function edit(c) {
+  draft = c ? JSON.parse(JSON.stringify(c)) : {title: '', cat: '', color: COLORS[0], img: '', tags: [], text: '', done: []};
+  orig = JSON.stringify(draft);
+  go({v: 'edit'});
+}
+function saveDraft() {
+  const d = draft;
+  if (!d.title.trim() && !d.text.trim()) return toast('Escribe un título o pega un texto');
+  d.title = d.title.trim() || d.text.trim().split('\n')[0].slice(0, 60);
+  d.cat = d.cat.trim() || 'General';
+  if (d.id) db.cards[db.cards.findIndex(c => c.id === d.id)] = d;
+  else { d.id = Date.now().toString(36); db.cards.unshift(d); }
+  save();
+  view = stack.pop();
+  view.quiz = null;
+  view.cat = '';
+  render();
+}
+function loadImage(file) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement('canvas'), W = 960, H = 540;
+      c.width = W; c.height = H;
+      const g = c.getContext('2d'), k = Math.max(W / img.width, H / img.height);
+      g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+      g.drawImage(img, (W - img.width * k) / 2, (H - img.height * k) / 2, img.width * k, img.height * k);
+      draft.img = c.toDataURL('image/jpeg', 0.8);
+      render(true);
+    };
+    img.onerror = () => toast('No pude abrir esa imagen');
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-a]');
+  if (!el) return;
+  const {a, v, i} = el.dataset;
+  const c = card(v) || card(view.id);
+  switch (a) {
+    case 'tab': view = {v}; stack = []; render(); break;
+    case 'cat': view.cat = v; render(); break;
+    case 'new': edit(); break;
+    case 'open': go({v: 'card', id: v}); break;
+    case 'back': goBack(); break;
+    case 'edit': edit(c); break;
+    case 'del':
+      if (confirm('¿Borrar esta tarjeta?')) { db.cards = db.cards.filter(x => x.id !== view.id); save(); view = stack.pop() || {v: 'home'}; render(); }
+      break;
+    case 'usecat': draft.cat = v; render(true); break;
+    case 'noimg': draft.img = ''; render(true); break;
+    case 'color': draft.color = v; render(true); break;
+    case 'pick': openPicker(); break;
+    case 'tag':
+      draft.tags = draft.tags.includes(v) ? draft.tags.filter(t => t !== v) : [...draft.tags, v];
+      el.classList.toggle('on');
+      break;
+    case 'close': closePicker(); break;
+    case 'paste': {
+      const t = N.paste();
+      if (!t) toast('El portapapeles está vacío');
+      else { draft.text += (draft.text ? '\n' : '') + t; render(true); }
+      break;
+    }
+    case 'save': saveDraft(); break;
+    case 'sub': view.tab = v; render(true); break;
+    case 'flip': el.classList.toggle('flip'); break;
+    case 'step': { const n = pairs(c.text).length; view.i = ((view.i || 0) + Number(v) + n) % n; render(true); break; }
+    case 'ans': {
+      const z = view.quiz;
+      if (z.pick === null) { z.pick = Number(i); if (z.qs[z.i].o[z.pick] === z.qs[z.i].a) z.ok++; render(true); }
+      break;
+    }
+    case 'next': view.quiz.i++; view.quiz.pick = null; render(true); break;
+    case 'again': view.quiz = null; render(true); break;
+    case 'tick': {
+      const l = lines(c.text)[i];
+      c.done = c.done.includes(l) ? c.done.filter(x => x !== l) : [...c.done, l];
+      save(); render(true);
+      break;
+    }
+    case 'copyline': copy([lines(c.text)[i]], 'Línea copiada'); break;
+    case 'copytext': copy([c.text], 'Texto copiado'); break;
+    case 'copycard': copy(picked([c]), 'Checklist copiado'); break;
+    case 'copycat': copy(picked(db.cards.filter(x => x.cat === v)), 'Categoría copiada'); break;
+  }
+});
+document.addEventListener('input', e => {
+  const f = e.target.dataset.f;
+  if (f) draft[f] = e.target.value;
+  else if (e.target.id === 'q') filter(e.target.value);
+});
+document.addEventListener('change', e => { if (e.target.id === 'file') loadImage(e.target.files[0]); });
+
+try {
+  const s = N.load();
+  if (s === null) throw new Error('lectura');
+  if (s) db = JSON.parse(s);
+} catch (e) { canSave = false; }
+parseCatalog(N.catalog());
+render();
+if (!canSave) toast('No pude leer tus datos: no se guardarán cambios');
+</script>
+</body>
+</html>
